@@ -7,7 +7,9 @@ OUTNAME = hyprshell.so
 TARGET = $(OUTNAME)
 HEADERS = globals.h handlers.h defs.h send.h
 
-CXXFLAGS = -shared -fPIC --no-gnu-unique -std=c++2b -O2 -I/usr/include/pixman-1
+CXX ?= g++
+GNU_CXXFLAGS ?= -fno-gnu-unique
+CXXFLAGS = $(GNU_CXXFLAGS) -shared -fPIC -std=c++2b -O2 -I/usr/include/pixman-1
 
 prepare-combined: clean combine copy-defs
 
@@ -28,7 +30,7 @@ copy-defs:
 
 build:
 # Compile the combined source file into a shared library
-	g++ $(CXXFLAGS) -o $(TARGET) $(SRCS_DIR)/*.cpp
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(SRCS_DIR)/*.cpp
 
 test: build
 # Run Hyprland in dev mode with the compiled plugin
@@ -37,7 +39,7 @@ test: build
 build-combined: prepare-combined
 # Build all.cpp
 	cp $(SRCS_DIR)/defs-test.h $(PREPAREDIR)/defs-test.h
-	g++ $(CXXFLAGS) -o $(TARGET) $(PREPAREDIR)/all.cpp
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(PREPAREDIR)/all.cpp
 
 test-combined: build-combined
 # Run Hyprland in dev mode with the compiled plugin
