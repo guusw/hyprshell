@@ -9,9 +9,9 @@ pub fn build(dir: &TempDir) -> anyhow::Result<()> {
     let _span = debug_span!("build", path =? dir.path()).entered();
     trace!("PATH: {:?}", env::var_os("PATH"));
     trace!("CPATH: {:?}", env::var_os("CPATH"));
-    let mut cmd = Command::new("gcc");
+    let mut cmd = Command::new("clang++");
     cmd.current_dir(dir.path())
-        .args(["-shared", "-fPIC", "--no-gnu-unique", "-std=c++2b"])
+        .args(["-shared", "-fPIC", "-std=c++2b"])
         .arg("-I/usr/include/pixman-1") // fix for arch?
         .arg("-O2")
         .arg("-o")
